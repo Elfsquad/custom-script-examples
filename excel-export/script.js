@@ -10,7 +10,7 @@ async function generateExcelSheet() {
     const quotationLines = await fetchQuotationLines();
 
     const tableData = quotationLines
-        .map(l => [ l.articleCode, l.description, l.quantityAmount ]);
+        .map(l => [ l.articleCode, l.description, l.quantity ]);
     const workbook = new ExcelJS.Workbook();
     const worksheet = workbook.addWorksheet('Lines');
     worksheet.addTable({
